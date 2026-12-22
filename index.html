@@ -6,34 +6,50 @@
 <meta name="theme-color" content="#0c1b2a">
 <title>Jarvis</title>
 <style>
-:root{--bg:#0c1b2a;--flaeche:#17304a;--text:#eaf4fb;--blau:#62c8f2;--warm:#ffb454}
-*{box-sizing:border-box}
+:root{color-scheme:dark light;--bg:#101318;--flaeche:#1d222b;--text:#eceff4;--leise:#8b94a5;--akzent:#62c8f2;--rand:#2b313d}
+@media(prefers-color-scheme:light){:root{--bg:#fbfcfe;--flaeche:#eef1f6;--text:#161a22;--leise:#667085;--akzent:#0a78b5;--rand:#dde2ea}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font:17px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
-h1{margin:0;font-size:22px;font-weight:600}
-button,label,input{font:inherit;border:0;border-radius:14px;padding:12px}
-button,label{background:var(--flaeche);color:var(--text);cursor:pointer}
-#chat{flex:1;overflow-y:auto;padding:0 14px}
-#chat p{margin:8px 36px 8px 0;padding:10px 14px;border-radius:16px;background:var(--flaeche);white-space:pre-wrap}
-#chat p.ich{margin:8px 0 8px 36px;background:var(--blau);color:#06131f}
-#status{text-align:center;min-height:24px;color:var(--warm)}
-#mikro{align-self:center;width:104px;height:104px;border-radius:50%;background:var(--blau);font-size:42px;margin:6px}
-#mikro.an{background:var(--warm);box-shadow:0 0 0 12px #ffb45433}
-.leiste{display:flex;gap:8px;padding:6px 14px 12px}
-#text{flex:1;min-width:0;background:#fff;color:#000}
-[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:16.5px/1.6 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;transition:transform .15s,background .2s}
+button:active{transform:scale(.92)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--rand)}
+h1{margin:0;font-size:18px;font-weight:600}
+#schluessel{font-size:14px;color:var(--leise);padding:6px 12px;border:1px solid var(--rand);border-radius:20px}
+#chat{flex:1;overflow-y:auto;padding:16px;scroll-behavior:smooth;width:100%;max-width:720px;margin:0 auto}
+#chat p{margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;animation:rein .3s ease-out}
+#chat p.ich{margin-left:auto;width:fit-content;max-width:85%;background:var(--flaeche);padding:10px 16px;border-radius:22px}
+#chat img{display:block;max-width:65%;margin:0 0 14px auto;border-radius:18px}
+#start{text-align:center;margin-top:18vh}
+#start h2{font-size:28px;font-weight:600;margin:0 0 20px}
+#start button{margin:4px;padding:8px 14px;border:1px solid var(--rand);border-radius:20px;font-size:15px}
+#chat:has(p) #start{display:none}
+#status{min-height:26px;width:100%;max-width:720px;margin:0 auto;padding:0 18px;color:var(--leise)}
+#status:not(:empty){animation:puls 1.2s ease-in-out infinite}
+.leiste{display:flex;align-items:center;gap:4px;margin:4px auto 10px;width:calc(100% - 20px);max-width:720px;padding:6px;background:var(--flaeche);border:1px solid var(--rand);border-radius:30px}
+.leiste button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+#text{flex:1;min-width:0;padding:8px 6px;outline:0}
+#mikro.an{background:#ff6b6b;animation:ring 1.3s infinite}
+#senden{background:var(--akzent);color:var(--bg);font-size:22px;font-weight:700}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+@keyframes puls{50%{opacity:.35}}
+@keyframes ring{from{box-shadow:0 0 0 0 #ff6b6b99}to{box-shadow:0 0 0 14px #ff6b6b00}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Jarvis</h1><button id="schluessel">Schlüssel</button></header>
-<div id="chat"><p>Tipp auf das Mikrofon und frag mich was.</p></div>
+<header><h1>Jarvis 3</h1><button id="schluessel">Schlüssel</button></header>
+<div id="chat"><div id="start"><h2>Was kann ich für dich tun?</h2>
+<button data-frage="Was siehst du?">Was siehst du?</button>
+<button data-frage="Taschenlampe an">Taschenlampe an</button>
+<button data-frage="Wie voll ist mein Akku?">Akkustand</button></div></div>
 <div id="status" role="status"></div>
-<button id="mikro" aria-label="Sprechen">🎤</button>
 <div class="leiste">
-<label aria-label="Foto">📷<input id="kamera" type="file" accept="image/*" capture="environment" hidden></label>
-<input id="text" placeholder="Oder schreib hier">
-<button id="senden">Senden</button>
+<button id="kamera" aria-label="Foto">📷</button>
+<input id="text" placeholder="Frag Jarvis" aria-label="Nachricht">
+<button id="mikro" aria-label="Sprechen">🎤</button>
+<button id="senden" aria-label="Senden">↑</button>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -60,6 +76,39 @@ async function akku(){
   const b=await navigator.getBattery();
   return "Dein Akku ist bei "+Math.round(b.level*100)+" Prozent.";
 }
+let licht=null;
+function rueckkamera(){return navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:1280}}})}
+async function foto(){
+  const strom=licht||await rueckkamera();
+  try{
+    const v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=strom;
+    await v.play();await new Promise(r=>setTimeout(r,900));
+    const k=Math.min(1,1024/Math.max(v.videoWidth,v.videoHeight));
+    const c=document.createElement("canvas");c.width=v.videoWidth*k;c.height=v.videoHeight*k;
+    c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+    const url=c.toDataURL("image/jpeg",0.8);
+    const bild=new Image();bild.src=url;bild.alt="Dein Foto";$("chat").append(bild);
+    return url.split(",")[1];
+  }finally{if(strom!==licht)strom.getTracks().forEach(t=>t.stop())}
+}
+async function lampe(an){
+  if(!an){
+    if(licht){licht.getTracks().forEach(t=>t.stop());licht=null}
+    return "Taschenlampe ist aus.";
+  }
+  if(!licht){
+    const strom=await rueckkamera(),spur=strom.getVideoTracks()[0];
+    try{
+      if(!spur.getCapabilities?.().torch)throw new Error("kein Licht");
+      await spur.applyConstraints({advanced:[{torch:true}]});
+      licht=strom;
+    }catch(e){
+      spur.stop();
+      return "Die Taschenlampe kann ich in diesem Browser nicht steuern.";
+    }
+  }
+  return "Taschenlampe ist an.";
+}
 async function frag(frage,bild){
   if(laeuft)return;
   if(!key)neuerKey();
@@ -67,8 +116,10 @@ async function frag(frage,bild){
   laeuft=true;zeig(frage,true);$("status").textContent="Jarvis denkt …";
   let antwort;
   try{
-    if(!bild&&/akku/i.test(frage)){antwort=await akku()}
+    if(/taschenlampe/i.test(frage)){antwort=await lampe(!/\baus/i.test(frage))}
+    else if(/akku/i.test(frage)){antwort=await akku()}
     else{
+      if(!bild&&/siehst du|schau mal|foto|kamera/i.test(frage))bild=await foto();
       const teile=[{text:frage}];
       if(bild)teile.push({inline_data:{mime_type:"image/jpeg",data:bild}});
       const r=await fetch(URL_API,{method:"POST",
@@ -86,7 +137,8 @@ async function frag(frage,bild){
         verlauf=[...verlauf,{role:"user",parts:[{text:frage}]},inhalt].slice(-20);
       }
     }
-  }catch(e){antwort="Das hat nicht geklappt. Prüf dein Internet und frag nochmal."}
+  }catch(e){antwort=e.name=="NotAllowedError"?"Ich darf nicht an die Kamera. Erlaube sie in Chrome bei den Website-Einstellungen."
+    :"Das hat nicht geklappt: "+e.message}
   laeuft=false;$("status").textContent="";zeig(antwort);sprich(antwort);
 }
 function senden(){
@@ -107,15 +159,12 @@ $("mikro").onclick=()=>{
   erkennung.onend=()=>{erkennung=null;$("mikro").classList.remove("an")};
   $("mikro").classList.add("an");erkennung.start();
 };
-$("kamera").onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  const b=await createImageBitmap(f),k=Math.min(1,1024/Math.max(b.width,b.height));
-  const c=document.createElement("canvas");c.width=b.width*k;c.height=b.height*k;
-  c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+$("kamera").onclick=()=>{
+  speechSynthesis.cancel();
   const frage=$("text").value.trim()||"Was siehst du?";
-  $("text").value="";e.target.value="";
-  frag(frage,c.toDataURL("image/jpeg",0.8).split(",")[1]);
+  if(!laeuft){$("text").value="";frag(/siehst|schau|foto|kamera/i.test(frage)?frage:"Schau mal: "+frage)}
 };
+document.querySelectorAll("[data-frage]").forEach(k=>k.onclick=()=>frag(k.dataset.frage));
 </script>
 </body>
 </html>
